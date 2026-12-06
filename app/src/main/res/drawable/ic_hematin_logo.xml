@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#14B8A6"
+        android:pathData="M54,18C34.12,18 18,34.12 18,54s16.12,36 36,36 36,-16.12 36,-36S73.88,18 54,18z" />
+    <!-- Fuel pump + eco leaf emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,34h20c2.21,0 4,1.79 4,4v34h-28V38c0,-2.21 1.79,-4 4,-4zM40,40v10h12V40H40zM64,44l6,6v16c0,2.21 -1.79,4 -4,4s-4,-1.79 -4,-4V54h-2v-4h4v-6z" />
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M46,56c4,0 7,3 7,7 0,4 -7,7 -7,7s-3,-3 -3,-7c0,-2.5 1.2,-7 3,-7z" />
+</vector>

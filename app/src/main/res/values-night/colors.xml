@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_primary">#2DD4BF</color>
+    <color name="emerald_primary_dark">#14B8A6</color>
+    <color name="emerald_secondary">#34D399</color>
+    <color name="emerald_container">#134E4A</color>
+    <color name="on_emerald_container">#CCFBF1</color>
+
+    <color name="amber_accent">#FBBF24</color>
+    <color name="amber_container">#451A03</color>
+    <color name="on_amber_container">#FEF3C7</color>
+
+    <color name="bg_surface">#0F172A</color>
+    <color name="bg_card">#1E293B</color>
+    <color name="bg_subtle">#334155</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="divider_color">#334155</color>
+</resources>

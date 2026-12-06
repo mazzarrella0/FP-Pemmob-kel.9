@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEMATIN</string>
+    <string name="app_tagline">Hitung Estimasi &amp; Manajemen Bensin</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_trip">Trip</string>
+    <string name="nav_monitor">Monitor</string>
+    <string name="nav_ai">AI Assistant</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="title_fuel_calculator">Kalkulator BBM</string>
+    <string name="title_nearby_spbu">SPBU Terdekat</string>
+    <string name="title_history_stats">Riwayat &amp; Statistik</string>
+    <string name="title_settings">Pengaturan &amp; Batasan Sistem</string>
+
+    <string name="disclaimer_sensor_monitor">Catatan Penting: Accelerometer, gyroscope, dan magnetometer membaca gerakan serta orientasi smartphone, bukan konsumsi BBM secara langsung dari tangki kendaraan. Tempatkan smartphone pada dudukan yang stabil di kendaraan. Sensor cahaya digunakan untuk adaptasi kenyamanan tampilan (mode terang/gelap), bukan untuk menghitung konsumsi BBM.</string>
+    <string name="disclaimer_fuel_estimate">Catatan Estimasi: Perhitungan BBM merupakan estimasi berdasarkan efisiensi kendaraan (km/liter) dan harga per liter yang dimasukkan pengguna, bukan pengukuran langsung dari tangki kendaraan.</string>
+    <string name="disclaimer_gps_spbu">Catatan Peta &amp; SPBU: Akurasi GPS dipengaruhi kondisi jaringan, perangkat, dan lingkungan. Ketersediaan dan kelengkapan lokasi SPBU serta alternatif rute bergantung pada sumber data peta.</string>
+</resources>

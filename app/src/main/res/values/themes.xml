@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HEMATIN" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/emerald_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/emerald_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_emerald_container</item>
+        <item name="colorSecondary">@color/emerald_secondary</item>
+        <item name="android:windowBackground">@color/bg_surface</item>
+        <item name="android:statusBarColor">@color/emerald_primary_dark</item>
+    </style>
+
+    <style name="Theme.HEMATIN.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/emerald_primary</item>
+        <item name="android:windowBackground">@color/emerald_primary_dark</item>
+        <item name="android:statusBarColor">@color/emerald_primary_dark</item>
+    </style>
+</resources>
