@@ -126,6 +126,8 @@ public class DrivingMonitorActivity extends Activity
     private TextView txtEcoScore;
     private TextView txtEcoCategory;
     private TextView txtEcoTip;
+    private TextView txtLightAnalysis;
+    private TextView txtLightRecommendation;
 
 
     @Override
@@ -141,6 +143,9 @@ public class DrivingMonitorActivity extends Activity
         txtEcoScore = findViewById(R.id.txtEcoScore);
         txtEcoCategory = findViewById(R.id.txtEcoCategory);
         txtEcoTip = findViewById(R.id.txtEcoTip);
+        txtLightAnalysis = findViewById(R.id.txtLightAnalysis);
+        txtLightRecommendation =
+                findViewById(R.id.txtLightRecommendation);
 
         fusedLocationClient =
                 LocationServices.getFusedLocationProviderClient(this);
@@ -1145,6 +1150,25 @@ public class DrivingMonitorActivity extends Activity
                         intent.getStringExtra(
                                 DrivingMonitorService.EXTRA_LIGHT)
                 );
+                String lightCategory = intent.getStringExtra(
+                        DrivingMonitorService.EXTRA_LIGHT_CATEGORY
+                );
+
+                String lightRecommendation = intent.getStringExtra(
+                        DrivingMonitorService.EXTRA_LIGHT_RECOMMENDATION
+                );
+
+                if (lightCategory != null) {
+                    txtLightAnalysis.setText(
+                            "Kondisi pencahayaan: " + lightCategory
+                    );
+                }
+
+                if (lightRecommendation != null) {
+                    txtLightRecommendation.setText(
+                            lightRecommendation
+                    );
+                }
 
                 txtDrivingAnalysis.setText(
                         intent.getStringExtra(

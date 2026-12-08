@@ -58,6 +58,9 @@ public class DrivingMonitorService extends Service
     public static final String EXTRA_GYROSCOPE = "gyroscope";
     public static final String EXTRA_MAGNETOMETER = "magnetometer";
     public static final String EXTRA_LIGHT = "light";
+    public static final String EXTRA_LIGHT_CATEGORY = "light_category";
+    public static final String EXTRA_LIGHT_RECOMMENDATION =
+            "light_recommendation";
     public static final String EXTRA_ANALYSIS = "analysis";
     public static final String EXTRA_SPEED_ANALYSIS = "speed_analysis";
     public static final String EXTRA_BEHAVIOR = "behavior";
@@ -129,13 +132,17 @@ public class DrivingMonitorService extends Service
     private String accelerometerText = "Belum ada data";
     private String gyroscopeText = "Belum ada data";
     private String magnetometerText = "Belum ada data";
-    private String lightText = "Belum ada data";
+    private String lightText = "Menunggu data Light Sensor...";
+    private String lightCategory = "Menunggu data";
+    private String lightRecommendation =
+            "Rekomendasi akan muncul setelah sensor membaca kondisi pencahayaan.";
 
     private String drivingAnalysis = "Kalibrasi sensor...";
     private String speedAnalysis = "Mengumpulkan data GPS...";
     private String drivingBehavior = "Menunggu data monitoring...";
 
     private long lastBroadcastTime = 0L;
+    private float currentLightLux = -1f;
 
     @Override
     public void onCreate() {
@@ -218,7 +225,8 @@ public class DrivingMonitorService extends Service
             return;
         }
 
-        Notification notification = buildNotification();
+        Notification notification =
+                buildNotification("GPS dan sensor sedang aktif.");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
@@ -316,6 +324,11 @@ public class DrivingMonitorService extends Service
         drivingBehavior = "Menunggu data monitoring...";
 
         currentSpeed = 0f;
+        currentLightLux = -1f;
+        lightCategory = "Menunggu data";
+        lightRecommendation =
+                "Rekomendasi akan muncul setelah sensor membaca kondisi pencahayaan.";
+        lightText = "Menunggu data Light Sensor...";
     }
 
     private void processLocation(Location location) {
@@ -542,6 +555,85 @@ public class DrivingMonitorService extends Service
                 + "Usahakan akselerasi dan pengereman dilakukan secara bertahap.";
     }
 
+
+
+    private void analyzeLightCondition(float lux) {
+
+        currentLightLux = lux;
+
+        String newCategory;
+        String recommendation;
+        String notificationText;
+
+        if (lux <= 20f) {
+
+            newCategory = "Sangat Rendah";
+
+            recommendation =
+                    "Pencahayaan lingkungan sangat rendah. "
+                            + "Pastikan lampu kendaraan menyala dan "
+                            + "perhatikan jarak pandang.";
+
+            notificationText =
+                    "Pencahayaan lingkungan sangat rendah. Pastikan lampu kendaraan menyala";
+
+        } else if (lux <= 50f) {
+
+            newCategory = "Rendah";
+
+            recommendation =
+                    "Pencahayaan lingkungan rendah. "
+                            + "Perhatikan kondisi sekitar dan jarak pandang"
+                            + ",jika diperlukan nyalakan lampu kendaraan.";
+
+            notificationText =
+                    "Pencahayaan lingkungan rendah. Perhatikan kondisi sekitar dan jarak pandang";
+
+        } else if (lux <= 150f) {
+
+            newCategory = "Sedang";
+
+            recommendation =
+                    "Pencahayaan lingkungan terdeteksi cukup. "
+                            + "Tetap perhatikan jarak pandang dan kondisi jalan.";
+
+            notificationText =
+                    "Pencahayaan lingkungan terdeteksi cukup. Tetap perhatikan kondisi jalan.";
+
+        } else {
+
+            newCategory = "Terang";
+
+            recommendation =
+                    "Lingkungan cukup terang. "
+                            + "Waspadai silau atau pantulan cahaya "
+                            + "yang dapat mengganggu pandangan.";
+
+            notificationText =
+                    "Lingkungan terang. Waspadai silau saat berkendara";
+        }
+
+        boolean categoryChanged =
+                !newCategory.equals(lightCategory);
+
+        lightCategory = newCategory;
+        lightRecommendation = recommendation;
+
+        lightText = String.format(
+                Locale.US,
+                "Intensitas cahaya: %.2f lux\nKondisi: %s",
+                lux,
+                lightCategory
+        );
+
+        // Perbarui notifikasi hanya ketika kategori berubah.
+        if (categoryChanged && isMonitoring) {
+            updateForegroundNotification(notificationText);
+        }
+    }
+
+
+
     @Override
     public void onSensorChanged(SensorEvent event) {
 
@@ -667,12 +759,10 @@ public class DrivingMonitorService extends Service
 
         } else if (type == Sensor.TYPE_LIGHT) {
 
-            lightText = String.format(
-                    Locale.US,
-                    "Intensitas cahaya: %.2f lux",
-                    event.values[0]
-            );
-        }
+        float lux = event.values[0];
+
+        analyzeLightCondition(lux);
+    }
 
         if (System.currentTimeMillis() - lastBroadcastTime >= 200L) {
             lastBroadcastTime = System.currentTimeMillis();
@@ -718,6 +808,15 @@ public class DrivingMonitorService extends Service
         update.putExtra(EXTRA_GYROSCOPE, gyroscopeText);
         update.putExtra(EXTRA_MAGNETOMETER, magnetometerText);
         update.putExtra(EXTRA_LIGHT, lightText);
+        update.putExtra(
+                EXTRA_LIGHT_CATEGORY,
+                lightCategory
+        );
+
+        update.putExtra(
+                EXTRA_LIGHT_RECOMMENDATION,
+                lightRecommendation
+        );
 
         update.putExtra(EXTRA_ANALYSIS, drivingAnalysis);
         update.putExtra(EXTRA_SPEED_ANALYSIS, speedAnalysis);
@@ -815,7 +914,7 @@ public class DrivingMonitorService extends Service
         }
     }
 
-    private Notification buildNotification() {
+    private Notification buildNotification(String contentText) {
 
         Intent activityIntent =
                 new Intent(this, DrivingMonitorActivity.class);
@@ -845,7 +944,7 @@ public class DrivingMonitorService extends Service
 
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle("HEMATIN sedang memantau perjalanan")
-                .setContentText("GPS dan sensor sedang aktif.")
+                .setContentText(contentText)
                 .setSmallIcon(android.R.drawable.ic_menu_mylocation)
                 .setContentIntent(pendingIntent)
                 .addAction(
@@ -879,4 +978,19 @@ public class DrivingMonitorService extends Service
 
         super.onDestroy();
     }
+
+private void updateForegroundNotification(String message) {
+
+    if (!isMonitoring) return;
+
+    NotificationManager manager =
+            getSystemService(NotificationManager.class);
+
+    if (manager != null) {
+        manager.notify(
+                NOTIFICATION_ID,
+                buildNotification(message)
+        );
+    }
+}
 }

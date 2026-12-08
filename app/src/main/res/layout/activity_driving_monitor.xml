@@ -163,6 +163,54 @@
                 android:textSize="14sp"
                 android:padding="12dp" />
 
+
+            <!-- LIGHTING ANALYSIS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ANALISIS KONDISI PENCAHAYAAN"
+                    android:textColor="#527A5B"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtLightAnalysis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Menunggu pembacaan kondisi pencahayaan..."
+                    android:textColor="#263B2C"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtLightRecommendation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Rekomendasi akan muncul selama monitoring berlangsung."
+                    android:textColor="#333333"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Catatan: Sensor membaca intensitas cahaya di sekitar perangkat, bukan mendeteksi lampu kendaraan atau memastikan kondisi jalan. Baca rekomendasi ketika kendaraan berhenti."
+                    android:textColor="#888888"
+                    android:textSize="11sp" />
+
+            </LinearLayout>
+
+
             <!-- DRIVING ANALYSIS -->
             <TextView
                 android:layout_width="wrap_content"
