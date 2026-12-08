@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7F2">
+    android:background="#FFFFFF">
 
     <!-- KONTEN DASHBOARD -->
     <ScrollView
@@ -43,7 +43,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Hitung Estimasi &amp; Manajemen Bensin"
-                        android:textColor="#777777"
+                        android:textColor="#64748B"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -62,7 +62,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:text="Halo, Pengguna!"
-                android:textColor="#222222"
+                android:textColor="#122616"
                 android:textSize="23sp"
                 android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Siapkan perjalananmu dengan lebih hemat."
-                android:textColor="#777777"
+                android:textColor="#64748B"
                 android:textSize="13sp" />
 
             <!-- SUMMARY CARD -->
@@ -131,7 +131,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:text="Fitur Utama"
-                android:textColor="#222222"
+                android:textColor="#122616"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -153,7 +153,7 @@
                     android:gravity="center"
                     android:padding="10dp"
                     android:text="🗺️&#10;Trip Planner&#10;&#10;Rencanakan perjalanan"
-                    android:textColor="#333333"
+                    android:textColor="#122616"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -169,7 +169,7 @@
                     android:gravity="center"
                     android:padding="10dp"
                     android:text="📊&#10;Driving Monitor&#10;&#10;Pantau berkendara"
-                    android:textColor="#333333"
+                    android:textColor="#122616"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -192,7 +192,7 @@
                     android:gravity="center"
                     android:padding="10dp"
                     android:text="🤖&#10;AI Assistant&#10;&#10;Tips hemat BBM"
-                    android:textColor="#333333"
+                    android:textColor="#122616"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -208,7 +208,7 @@
                     android:gravity="center"
                     android:padding="10dp"
                     android:text="⛽&#10;Nearby SPBU&#10;&#10;Cari SPBU terdekat"
-                    android:textColor="#333333"
+                    android:textColor="#122616"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -225,7 +225,7 @@
                 android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
                 android:text="📋    Riwayat Perjalanan          →"
-                android:textColor="#333333"
+                android:textColor="#122616"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -237,7 +237,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_navigation"
         android:elevation="8dp"
         android:gravity="center"
         android:orientation="horizontal">
@@ -249,7 +249,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌂&#10;Home"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -259,7 +259,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌖&#10;Trip"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -269,7 +269,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="✦&#10;AI"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -280,7 +280,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="◉&#10;Monitor"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -290,7 +290,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="●&#10;Profile"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
     </LinearLayout>

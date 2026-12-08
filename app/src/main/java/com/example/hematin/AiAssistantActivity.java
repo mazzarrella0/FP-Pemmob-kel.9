@@ -255,7 +255,7 @@ public class AiAssistantActivity extends Activity {
         }
 
         messageView.setTextSize(15);
-        messageView.setTextColor(Color.rgb(45, 45, 45));
+        messageView.setTextColor(Color.rgb(18, 38, 22));
         messageView.setLineSpacing(3f, 1f);
         messageView.setPadding(16, 12, 16, 12);
 
@@ -268,7 +268,7 @@ public class AiAssistantActivity extends Activity {
 
         if (isUser) {
             // Bubble pengguna
-            background.setColor(Color.rgb(220, 237, 220));
+            background.setColor(Color.rgb(232, 245, 233));
             background.setCornerRadii(new float[]{
                     22, 22, 22, 22,
                     5, 5, 22, 22
@@ -276,7 +276,7 @@ public class AiAssistantActivity extends Activity {
 
         } else {
             // Bubble AI
-            background.setColor(Color.WHITE);
+            background.setColor(Color.rgb(247, 244, 235));
             background.setCornerRadii(new float[]{
                     5, 5, 22, 22,
                     22, 22, 22, 22
@@ -326,7 +326,7 @@ public class AiAssistantActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(119, 119, 119));
+            item.setTextColor(Color.rgb(100, 116, 139));
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 

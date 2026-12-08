@@ -462,7 +462,7 @@ public class SpbuActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(119, 119, 119));
+            item.setTextColor(Color.rgb(100, 116, 139));
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -566,7 +566,7 @@ public class SpbuActivity extends Activity {
             TextView name = new TextView(this);
             name.setText(item.name);
             name.setTextSize(16);
-            name.setTextColor(0xFF263B2C);
+            name.setTextColor(0xFF122616);
             name.setTypeface(null, android.graphics.Typeface.BOLD);
             name.setMaxLines(2);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -585,7 +585,7 @@ public class SpbuActivity extends Activity {
                 TextView nearestLabel = new TextView(this);
                 nearestLabel.setText("TERDEKAT");
                 nearestLabel.setTextSize(10);
-                nearestLabel.setTextColor(0xFF527A5B);
+                nearestLabel.setTextColor(0xFF2E7D32);
                 nearestLabel.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD
@@ -600,7 +600,7 @@ public class SpbuActivity extends Activity {
                 android.graphics.drawable.GradientDrawable labelBackground =
                         new android.graphics.drawable.GradientDrawable();
 
-                labelBackground.setColor(0xFFE5EFE5);
+                labelBackground.setColor(0xFFE8F5E9);
                 labelBackground.setCornerRadius(20 * density);
 
                 nearestLabel.setBackground(labelBackground);
@@ -611,7 +611,7 @@ public class SpbuActivity extends Activity {
             TextView subtitle = new TextView(this);
             subtitle.setText("Lokasi pengisian bahan bakar");
             subtitle.setTextSize(12);
-            subtitle.setTextColor(0xFF999999);
+            subtitle.setTextColor(0xFF64748B);
             subtitle.setPadding(0, (int) (5 * density), 0, 0);
 
             // Jarak dari pengguna
@@ -635,7 +635,7 @@ public class SpbuActivity extends Activity {
 
             distance.setText(distanceText);
             distance.setTextSize(13);
-            distance.setTextColor(0xFF527A5B);
+            distance.setTextColor(0xFF2E7D32);
             distance.setTypeface(
                     null,
                     android.graphics.Typeface.BOLD
@@ -654,7 +654,7 @@ public class SpbuActivity extends Activity {
             navigateButton.setTextSize(13);
             navigateButton.setTextColor(0xFFFFFFFF);
             navigateButton.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(0xFF527A5B)
+                    android.content.res.ColorStateList.valueOf(0xFF2E7D32)
             );
 
             LinearLayout.LayoutParams buttonParams =

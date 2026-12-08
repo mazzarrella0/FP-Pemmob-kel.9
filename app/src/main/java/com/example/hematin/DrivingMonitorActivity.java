@@ -228,7 +228,7 @@ public class DrivingMonitorActivity extends Activity
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(119, 119, 119));
+            item.setTextColor(Color.rgb(100, 116, 139));
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 

@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7F2">
+    android:background="#FFFFFF">
 
     <!-- AREA PETA DAN KONTROL -->
     <FrameLayout
@@ -31,14 +31,14 @@
                 android:text="HEMATIN - Trip Planner"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="#222222" />
+                android:textColor="#122616" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Peta dan lokasi perjalanan"
-                android:textColor="#666666"
+                android:textColor="#64748B"
                 android:textSize="13sp" />
 
         </LinearLayout>
@@ -67,8 +67,9 @@
                     android:inputType="text"
                     android:singleLine="true"
                     android:padding="12dp"
-                    android:textColor="#222222"
-                    android:textColorHint="#777777" />
+                    android:textColor="#122616"
+                    android:textColorHint="#64748B"
+                    android:background="@drawable/bg_input" />
 
                 <Button
                     android:id="@+id/btnSearchDestination"
@@ -81,7 +82,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Ketuk peta untuk memilih tujuan"
-                    android:textColor="#222222"
+                    android:textColor="#122616"
                     android:textSize="14sp"
                     android:paddingTop="8dp"
                     android:paddingBottom="10dp" />
@@ -91,7 +92,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Jarak dan estimasi waktu akan tampil di sini"
-                    android:textColor="#333333"
+                    android:textColor="#122616"
                     android:textSize="14sp"
                     android:paddingBottom="10dp"
                     android:visibility="gone" />
@@ -103,7 +104,8 @@
                     android:hint="Konsumsi BBM (km/liter), contoh: 15"
                     android:inputType="numberDecimal"
                     android:singleLine="true"
-                    android:textColor="#222222" />
+                    android:textColor="#122616"
+                    android:background="@drawable/bg_input" />
 
                 <EditText
                     android:id="@+id/etFuelPrice"
@@ -112,7 +114,8 @@
                     android:hint="Harga BBM per liter, contoh: 10000"
                     android:inputType="number"
                     android:singleLine="true"
-                    android:textColor="#222222" />
+                    android:textColor="#122616"
+                    android:background="@drawable/bg_input" />
 
                 <Button
                     android:id="@+id/btnCalculateFuel"
@@ -125,7 +128,7 @@
                     android:id="@+id/txtFuelEstimate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#222222"
+                    android:textColor="#122616"
                     android:textSize="14sp"
                     android:paddingTop="8dp"
                     android:visibility="gone" />
@@ -147,7 +150,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_navigation"
         android:elevation="8dp"
         android:gravity="center"
         android:orientation="horizontal">
@@ -159,7 +162,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌂&#10;Home"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -169,7 +172,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌖&#10;Trip"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -179,7 +182,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="✦&#10;AI"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -190,7 +193,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="◉&#10;Monitor"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -200,7 +203,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="●&#10;Profile"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
     </LinearLayout>

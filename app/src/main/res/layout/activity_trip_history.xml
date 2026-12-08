@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7F2"
+    android:background="#FFFFFF"
     android:paddingStart="20dp"
     android:paddingEnd="20dp"
     android:paddingTop="24dp"
@@ -16,14 +16,14 @@
         android:text="Riwayat Perjalanan"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#263B2C" />
+        android:textColor="#122616" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Pantau kembali perjalanan dan aktivitas berkendaramu."
         android:textSize="13sp"
-        android:textColor="#7B857C"
+        android:textColor="#64748B"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="18dp" />
 
@@ -34,7 +34,7 @@
         android:layout_weight="1"
         android:text="Belum ada riwayat perjalanan.\n\nRiwayat estimasi BBM dan Driving Monitor akan muncul di sini setelah kamu menggunakannya."
         android:textSize="14sp"
-        android:textColor="#7B857C"
+        android:textColor="#64748B"
         android:gravity="center"
         android:padding="28dp"
         android:background="#FFFFFF"
@@ -71,7 +71,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_navigation"
         android:elevation="8dp"
         android:gravity="center"
         android:orientation="horizontal">
@@ -83,7 +83,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌂&#10;Home"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -93,7 +93,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⌖&#10;Trip"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -103,7 +103,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="✦&#10;AI"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -114,7 +114,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="◉&#10;Monitor"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
         <TextView
@@ -124,7 +124,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="●&#10;Profile"
-            android:textColor="#777777"
+            android:textColor="#64748B"
             android:textSize="11sp" />
 
     </LinearLayout>

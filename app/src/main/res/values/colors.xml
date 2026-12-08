@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="black">#122616</color>
+    <color name="white">#FFFFFF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="surface_cream">#F7F4EB</color>
+    <color name="primary_green">#2E7D32</color>
+    <color name="primary_green_dark">#1B5E20</color>
+    <color name="accent_green_soft">#E8F5E9</color>
+    <color name="text_primary">#122616</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="divider_soft">#E8EDE6</color>
 </resources>

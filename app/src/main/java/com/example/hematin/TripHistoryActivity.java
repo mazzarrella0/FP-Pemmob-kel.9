@@ -88,7 +88,7 @@ public class TripHistoryActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(119, 119, 119));
+            item.setTextColor(Color.rgb(100, 116, 139));
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -199,7 +199,7 @@ public class TripHistoryActivity extends Activity {
                     );
 
                     title.setTextSize(14);
-                    title.setTextColor(Color.rgb(38, 59, 44));
+                    title.setTextColor(Color.rgb(18, 38, 22));
                     title.setTypeface(null, Typeface.BOLD);
 
                     header.addView(title);
@@ -222,7 +222,7 @@ public class TripHistoryActivity extends Activity {
                 android.graphics.drawable.GradientDrawable background =
                         new android.graphics.drawable.GradientDrawable();
 
-                background.setColor(Color.WHITE);
+                background.setColor(Color.rgb(247, 244, 235));
                 background.setCornerRadius(dp(16));
 
                 card.setBackground(background);
@@ -257,7 +257,7 @@ public class TripHistoryActivity extends Activity {
                 );
 
                 title.setTextSize(15);
-                title.setTextColor(Color.rgb(38, 59, 44));
+                title.setTextColor(Color.rgb(18, 38, 22));
                 title.setTypeface(null, Typeface.BOLD);
 
                 titleRow.addView(icon);
@@ -275,7 +275,7 @@ public class TripHistoryActivity extends Activity {
 
                 details.setText(detailText);
                 details.setTextSize(13);
-                details.setTextColor(Color.rgb(95, 105, 96));
+                details.setTextColor(Color.rgb(100, 116, 139));
                 details.setLineSpacing(dp(4), 1.0f);
                 details.setPadding(0, dp(12), 0, dp(8));
 
@@ -286,7 +286,7 @@ public class TripHistoryActivity extends Activity {
 
                 hint.setText("Tekan lama untuk menghapus");
                 hint.setTextSize(11);
-                hint.setTextColor(Color.rgb(145, 153, 145));
+                hint.setTextColor(Color.rgb(100, 116, 139));
 
                 card.addView(titleRow);
                 card.addView(details);
