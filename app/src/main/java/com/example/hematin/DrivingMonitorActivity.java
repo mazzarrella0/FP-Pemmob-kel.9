@@ -228,7 +228,17 @@ public class DrivingMonitorActivity extends Activity
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(100, 116, 139));
+            boolean isAiNavigation = item.getId() == R.id.navAI;
+            item.setTextColor(isAiNavigation
+                    ? Color.rgb(180, 244, 58)
+                    : Color.rgb(148, 163, 184));
+            if (!isAiNavigation) {
+                item.setCompoundDrawableTintList(
+                        android.content.res.ColorStateList.valueOf(
+                                Color.rgb(148, 163, 184)
+                        )
+                );
+            }
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -237,7 +247,14 @@ public class DrivingMonitorActivity extends Activity
             TextView selected = findViewById(selectedId);
 
             if (selected != null) {
-                selected.setTextColor(Color.rgb(46, 125, 50));
+                selected.setTextColor(Color.rgb(180, 244, 58));
+                if (selected.getId() != R.id.navAI) {
+                    selected.setCompoundDrawableTintList(
+                            android.content.res.ColorStateList.valueOf(
+                                    Color.rgb(180, 244, 58)
+                            )
+                    );
+                }
                 selected.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD
@@ -531,12 +548,15 @@ public class DrivingMonitorActivity extends Activity
         );
 
         accelerationDataSet.setColor(
-                android.graphics.Color.rgb(46, 125, 50)
+                android.graphics.Color.rgb(180, 244, 58)
         );
 
         accelerationDataSet.setLineWidth(2f);
         accelerationDataSet.setDrawCircles(false);
         accelerationDataSet.setDrawValues(false);
+        accelerationDataSet.setDrawFilled(true);
+        accelerationDataSet.setFillColor(Color.rgb(34, 197, 94));
+        accelerationDataSet.setFillAlpha(28);
         accelerationDataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
         accelerationDataSet.setCubicIntensity(0.15f);
 
@@ -558,6 +578,7 @@ public class DrivingMonitorActivity extends Activity
         accelerationChart.getAxisRight().setEnabled(false);
 
         accelerationChart.getLegend().setEnabled(true);
+        applyDarkChartStyle(accelerationChart);
 
         accelerationChart.invalidate();
     }
@@ -570,12 +591,15 @@ public class DrivingMonitorActivity extends Activity
         );
 
         speedDataSet.setColor(
-                android.graphics.Color.rgb(25, 118, 210)
+                android.graphics.Color.rgb(34, 197, 94)
         );
 
         speedDataSet.setLineWidth(2f);
         speedDataSet.setDrawCircles(false);
         speedDataSet.setDrawValues(false);
+        speedDataSet.setDrawFilled(true);
+        speedDataSet.setFillColor(Color.rgb(180, 244, 58));
+        speedDataSet.setFillAlpha(24);
         speedDataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
         speedDataSet.setCubicIntensity(0.15f);
 
@@ -608,7 +632,23 @@ public class DrivingMonitorActivity extends Activity
 
         speedChart.getAxisLeft().setAxisMinimum(0f);
 
+        applyDarkChartStyle(speedChart);
         speedChart.invalidate();
+    }
+
+    private void applyDarkChartStyle(LineChart chart) {
+        int labels = Color.rgb(148, 163, 184);
+        int grid = Color.rgb(38, 61, 49);
+
+        chart.setNoDataTextColor(labels);
+        chart.getDescription().setTextColor(labels);
+        chart.getLegend().setTextColor(labels);
+        chart.getXAxis().setTextColor(labels);
+        chart.getXAxis().setGridColor(grid);
+        chart.getAxisLeft().setTextColor(labels);
+        chart.getAxisLeft().setGridColor(grid);
+        chart.getAxisRight().setTextColor(labels);
+        chart.getAxisRight().setGridColor(grid);
     }
 
     private void resetMonitoringCharts() {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/accent_lime"/>
+            <stroke
+                android:width="2dp"
+                android:color="#55D9F99D"/>
+        </shape>
+    </item>
+    <item
+        android:width="20dp"
+        android:height="20dp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_ai_center"/>
+</layer-list>

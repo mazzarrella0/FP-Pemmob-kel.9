@@ -255,7 +255,9 @@ public class AiAssistantActivity extends Activity {
         }
 
         messageView.setTextSize(15);
-        messageView.setTextColor(Color.rgb(18, 38, 22));
+        messageView.setTextColor(isUser
+                ? getColor(R.color.text_on_accent)
+                : getColor(R.color.text_primary));
         messageView.setLineSpacing(3f, 1f);
         messageView.setPadding(16, 12, 16, 12);
 
@@ -265,21 +267,27 @@ public class AiAssistantActivity extends Activity {
         );
 
         GradientDrawable background = new GradientDrawable();
+        float density = getResources().getDisplayMetrics().density;
+        float cornerRadius = 20 * density;
 
         if (isUser) {
             // Bubble pengguna
-            background.setColor(Color.rgb(232, 245, 233));
+            background.setColor(getColor(R.color.accent_lime));
             background.setCornerRadii(new float[]{
-                    22, 22, 22, 22,
-                    5, 5, 22, 22
+                    cornerRadius, cornerRadius, cornerRadius, cornerRadius,
+                    5 * density, 5 * density, cornerRadius, cornerRadius
             });
 
         } else {
             // Bubble AI
-            background.setColor(Color.rgb(247, 244, 235));
+            background.setColor(getColor(R.color.glass_surface_solid));
+            background.setStroke(
+                    Math.round(density),
+                    getColor(R.color.glass_border_green)
+            );
             background.setCornerRadii(new float[]{
-                    5, 5, 22, 22,
-                    22, 22, 22, 22
+                    5 * density, 5 * density, cornerRadius, cornerRadius,
+                    cornerRadius, cornerRadius, cornerRadius, cornerRadius
             });
         }
 
@@ -326,7 +334,17 @@ public class AiAssistantActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(100, 116, 139));
+            boolean isAiNavigation = item.getId() == R.id.navAI;
+            item.setTextColor(isAiNavigation
+                    ? Color.rgb(180, 244, 58)
+                    : Color.rgb(148, 163, 184));
+            if (!isAiNavigation) {
+                item.setCompoundDrawableTintList(
+                        android.content.res.ColorStateList.valueOf(
+                                Color.rgb(148, 163, 184)
+                        )
+                );
+            }
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -335,7 +353,14 @@ public class AiAssistantActivity extends Activity {
             TextView selected = findViewById(selectedId);
 
             if (selected != null) {
-                selected.setTextColor(Color.rgb(46, 125, 50));
+                selected.setTextColor(Color.rgb(180, 244, 58));
+                if (selected.getId() != R.id.navAI) {
+                    selected.setCompoundDrawableTintList(
+                            android.content.res.ColorStateList.valueOf(
+                                    Color.rgb(180, 244, 58)
+                            )
+                    );
+                }
                 selected.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD

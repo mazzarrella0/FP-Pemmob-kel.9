@@ -571,7 +571,7 @@ public class TripPlannerActivity extends Activity {
                         new LineLayer(layerId, sourceId);
 
                 routeLayer.withProperties(
-                        PropertyFactory.lineColor("#1976D2"),
+                        PropertyFactory.lineColor("#B4F43A"),
                         PropertyFactory.lineWidth(5f),
                         PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
                         PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)

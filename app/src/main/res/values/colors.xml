@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#122616</color>
+    <color name="black">#09100C</color>
     <color name="white">#FFFFFF</color>
-    <color name="background">#FFFFFF</color>
-    <color name="surface_cream">#F7F4EB</color>
-    <color name="primary_green">#2E7D32</color>
-    <color name="primary_green_dark">#1B5E20</color>
-    <color name="accent_green_soft">#E8F5E9</color>
-    <color name="text_primary">#122616</color>
-    <color name="text_secondary">#64748B</color>
-    <color name="divider_soft">#E8EDE6</color>
+    <color name="bg_obsidian">#0A110D</color>
+    <color name="glass_surface">#CC14221B</color>
+    <color name="glass_surface_solid">#14201A</color>
+    <color name="glass_border">#2AFFFFFF</color>
+    <color name="glass_border_green">#263D31</color>
+    <color name="accent_lime">#B4F43A</color>
+    <color name="accent_neon">#22C55E</color>
+    <color name="accent_leaf">#16A34A</color>
+    <color name="accent_lime_light">#D9F99D</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_on_accent">#09100C</color>
+    <color name="glass_icon_surface">#1F3629</color>
+    <color name="error_accent">#FF8A8A</color>
 </resources>

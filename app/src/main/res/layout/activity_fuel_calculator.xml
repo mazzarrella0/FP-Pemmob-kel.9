@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/bg_obsidian">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,7 +14,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Kalkulator BBM"
-            android:textColor="#122616"
+            android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Hitung estimasi kebutuhan dan biaya bahan bakar perjalananmu."
-            android:textColor="#64748B"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
         <TextView
@@ -38,7 +38,9 @@
             android:layout_height="wrap_content"
             android:hint="Contoh: 120"
             android:inputType="numberDecimal"
-            android:background="@drawable/bg_input" />
+            android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -52,7 +54,9 @@
             android:layout_height="wrap_content"
             android:hint="Contoh: 15"
             android:inputType="numberDecimal"
-            android:background="@drawable/bg_input" />
+            android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -66,7 +70,9 @@
             android:layout_height="wrap_content"
             android:hint="Contoh: 10000"
             android:inputType="numberDecimal"
-            android:background="@drawable/bg_input" />
+            android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <Button
             android:id="@+id/btnCalculate"
@@ -81,9 +87,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:padding="16dp"
-            android:background="@drawable/bg_card"
+            android:background="@drawable/bg_glass_card"
             android:text="Hasil perhitungan akan muncul di sini."
-            android:textColor="#122616"
+            android:textColor="@color/text_primary"
             android:textSize="16sp" />
 
     </LinearLayout>

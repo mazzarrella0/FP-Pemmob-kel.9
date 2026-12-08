@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bg_obsidian">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,7 +21,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Driving Monitor"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -30,7 +30,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Pantau perilaku berkendara untuk membantu menghemat BBM."
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -39,9 +39,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:padding="16dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:text="Kecepatan GPS\nMenunggu lokasi..."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:gravity="center" />
@@ -51,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -59,7 +59,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="STATUS MONITORING"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -69,7 +69,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Monitoring belum dimulai"
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -95,7 +95,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="Accelerometer"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -104,10 +104,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:padding="16dp"
                 android:text="X: 0.00\nY: 0.00\nZ: 0.00"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <!-- GYROSCOPE -->
@@ -116,7 +116,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="Gyroscope"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -125,10 +125,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:padding="16dp"
                 android:text="X: 0.00\nY: 0.00\nZ: 0.00"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <!-- MAGNETOMETER -->
@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="Magnetometer"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -146,10 +146,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:padding="16dp"
                 android:text="X: 0.00\nY: 0.00\nZ: 0.00"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <TextView
@@ -157,9 +157,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:text="Menunggu data Light Sensor..."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:padding="12dp" />
 
@@ -169,7 +169,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -177,7 +177,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="ANALISIS KONDISI PENCAHAYAAN"
-                    android:textColor="#2E7D32"
+                    android:textColor="@color/accent_lime"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -187,7 +187,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:text="Menunggu pembacaan kondisi pencahayaan..."
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -197,7 +197,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Rekomendasi akan muncul selama monitoring berlangsung."
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
                 <TextView
@@ -205,7 +205,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Catatan: Sensor membaca intensitas cahaya di sekitar perangkat, bukan mendeteksi lampu kendaraan atau memastikan kondisi jalan. Baca rekomendasi ketika kendaraan berhenti."
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="11sp" />
 
             </LinearLayout>
@@ -217,7 +217,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="Analisis Berkendara"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -226,10 +226,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:padding="16dp"
                 android:text="Mulai monitoring untuk melihat analisis."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <com.github.mikephil.charting.charts.LineChart
@@ -237,14 +237,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="250dp"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_glass_card"
+                android:padding="12dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Grafik Kecepatan GPS"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -253,7 +255,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="250dp"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_glass_card"
+                android:padding="12dp" />
 
             <TextView
                 android:id="@+id/txtSpeedAnalysis"
@@ -261,9 +265,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:padding="16dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:text="Analisis Kecepatan\nMenunggu data GPS..."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -273,9 +277,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:padding="16dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:text="Evaluasi Pola Berkendara\nMenunggu data monitoring..."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -285,9 +289,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:padding="16dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:text="Ringkasan Sesi Monitoring\nBelum ada sesi monitoring."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -297,7 +301,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="20dp"
-            android:background="@drawable/bg_card"
+            android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
             android:padding="18dp">
 
@@ -305,7 +309,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="LAPORAN ECO-DRIVING"
-                android:textColor="#2E7D32"
+                android:textColor="@color/accent_lime"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -316,7 +320,7 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="--"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="42sp"
                 android:textStyle="bold" />
 
@@ -326,7 +330,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="Menunggu hasil monitoring"
-                android:textColor="#2E7D32"
+                android:textColor="@color/accent_lime"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -335,7 +339,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="SARAN BERKENDARA"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -345,7 +349,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Saran akan ditampilkan setelah monitoring selesai."
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
             <TextView
@@ -353,7 +357,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="Catatan: Skor merupakan estimasi pola berkendara berdasarkan perubahan kecepatan, bukan pengukuran langsung konsumsi BBM."
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
         </LinearLayout>
@@ -366,9 +370,14 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="74dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/bg_navigation"
-        android:elevation="8dp"
+        android:elevation="12dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -378,9 +387,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌂&#10;Home"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_home"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Home"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navTrip"
@@ -388,9 +400,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌖&#10;Trip"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_trip"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Trip"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navAI"
@@ -398,10 +413,13 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="✦&#10;AI"
-            android:textColor="#64748B"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+                    android:drawableTop="@drawable/ic_ai_glow"
+                    android:background="@drawable/bg_ai_nav"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+            android:text="AI"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navMonitor"
@@ -409,9 +427,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="◉&#10;Monitor"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_monitor"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Monitor"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navProfile"
@@ -419,9 +440,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="●&#10;Profile"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_profile"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Profile"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
     </LinearLayout>
 

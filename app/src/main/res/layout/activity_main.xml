@@ -2,23 +2,26 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bg_obsidian"
+    android:orientation="vertical">
 
-    <!-- KONTEN DASHBOARD -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="28dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-            <!-- HEADER -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -34,60 +37,64 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.08"
                         android:text="HEMATIN"
-                        android:textColor="#2E7D32"
-                        android:textSize="25sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/accent_lime"
+                        android:textSize="24sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hitung Estimasi &amp; Manajemen Bensin"
-                        android:textColor="#64748B"
-                        android:textSize="11sp" />
+                        android:layout_marginTop="3dp"
+                        android:text="SMARTER JOURNEYS. LESS FUEL."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.08" />
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_card"
-                    android:gravity="center"
-                    android:text="⛽"
-                    android:textSize="23sp" />
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_tile"
+                    android:contentDescription="HEMATIN"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_gas_station"
+                    android:tint="@color/accent_lime" />
             </LinearLayout>
 
-            <!-- GREETING -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="32dp"
                 android:text="Halo, Pengguna!"
-                android:textColor="#122616"
-                android:textSize="23sp"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="6dp"
                 android:text="Siapkan perjalananmu dengan lebih hemat."
-                android:textColor="#64748B"
-                android:textSize="13sp" />
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
 
-            <!-- SUMMARY CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_primary"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_hero_glow"
+                android:elevation="10dp"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="22dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:letterSpacing="0.1"
                     android:text="ESTIMASI BIAYA PERJALANAN"
-                    android:textColor="#E8F5E9"
+                    android:textColor="#17351F"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -96,44 +103,65 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-black"
                     android:text="Rp 0"
-                    android:textColor="#FFFFFF"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="38sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="3dp"
                     android:text="Hitung kebutuhan BBM sebelum berangkat"
-                    android:textColor="#E8F5E9"
-                    android:textSize="12sp" />
+                    android:textColor="#17351F"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/btnFuelCalculator"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:background="@drawable/bg_card"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_button_glow"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="18dp"
-                    android:paddingVertical="11dp"
-                    android:text="Hitung Sekarang  →"
-                    android:textColor="#2E7D32"
-                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:text="Hitung Sekarang"
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- FITUR UTAMA -->
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Fitur Utama"
-                android:textColor="#122616"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="30dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fitur Utama"
+                    android:textColor="@color/text_primary"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_card"
+                    android:paddingStart="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="5dp"
+                    android:text="4 TOOLS"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -144,32 +172,36 @@
                 <TextView
                     android:id="@+id/btnTripPlanner"
                     android:layout_width="0dp"
-                    android:layout_height="112dp"
+                    android:layout_height="142dp"
                     android:layout_marginEnd="7dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card"
+                    android:layout_weight="1.15"
+                    android:background="@drawable/bg_glass_card"
                     android:clickable="true"
+                    android:drawableTop="@drawable/ic_trip_tile"
+                    android:drawablePadding="12dp"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:padding="10dp"
-                    android:text="🗺️&#10;Trip Planner&#10;&#10;Rencanakan perjalanan"
-                    android:textColor="#122616"
+                    android:gravity="start|center_vertical"
+                    android:padding="16dp"
+                    android:text="Trip Planner\nRencanakan perjalanan"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnMonitor"
                     android:layout_width="0dp"
-                    android:layout_height="112dp"
+                    android:layout_height="142dp"
                     android:layout_marginStart="7dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card"
+                    android:layout_weight="0.85"
+                    android:background="@drawable/bg_glass_card"
                     android:clickable="true"
+                    android:drawableTop="@drawable/ic_monitor_tile"
+                    android:drawablePadding="12dp"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:padding="10dp"
-                    android:text="📊&#10;Driving Monitor&#10;&#10;Pantau berkendara"
-                    android:textColor="#122616"
+                    android:gravity="start|center_vertical"
+                    android:padding="16dp"
+                    android:text="Driving Monitor\nPantau berkendara"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -177,122 +209,149 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/btnAI"
                     android:layout_width="0dp"
-                    android:layout_height="112dp"
+                    android:layout_height="132dp"
                     android:layout_marginEnd="7dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card"
+                    android:layout_weight="0.85"
+                    android:background="@drawable/bg_glass_card"
                     android:clickable="true"
+                    android:drawableTop="@drawable/ic_ai_tile"
+                    android:drawablePadding="12dp"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:padding="10dp"
-                    android:text="🤖&#10;AI Assistant&#10;&#10;Tips hemat BBM"
-                    android:textColor="#122616"
+                    android:gravity="start|center_vertical"
+                    android:padding="16dp"
+                    android:text="AI Assistant\nTips hemat BBM"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnSPBU"
                     android:layout_width="0dp"
-                    android:layout_height="112dp"
+                    android:layout_height="132dp"
                     android:layout_marginStart="7dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card"
+                    android:layout_weight="1.15"
+                    android:background="@drawable/bg_glass_card"
                     android:clickable="true"
+                    android:drawableTop="@drawable/ic_gas_station_tile"
+                    android:drawablePadding="12dp"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:padding="10dp"
-                    android:text="⛽&#10;Nearby SPBU&#10;&#10;Cari SPBU terdekat"
-                    android:textColor="#122616"
+                    android:gravity="start|center_vertical"
+                    android:padding="16dp"
+                    android:text="Nearby SPBU\nCari SPBU terdekat"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- RIWAYAT -->
             <TextView
                 android:id="@+id/btnHistory"
                 android:layout_width="match_parent"
-                android:layout_height="65dp"
+                android:layout_height="68dp"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_glass_card"
                 android:clickable="true"
+                android:drawableStart="@drawable/ic_history"
+                android:drawablePadding="14dp"
+                android:drawableTint="@color/accent_lime"
                 android:focusable="true"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="20dp"
-                android:text="📋    Riwayat Perjalanan          →"
-                android:textColor="#122616"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Riwayat Perjalanan"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTTOM NAVIGATION TETAP -->
-
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="74dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/bg_navigation"
-        android:elevation="8dp"
+        android:elevation="12dp"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
 
         <TextView
             android:id="@+id/navHome"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="@color/accent_lime"
+            android:drawablePadding="4dp"
             android:gravity="center"
-            android:text="⌂&#10;Home"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+            android:paddingTop="6dp"
+            android:text="Home"
+            android:textColor="@color/accent_lime"
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navTrip"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:drawableTop="@drawable/ic_trip"
+            android:drawableTint="@color/text_secondary"
+            android:drawablePadding="4dp"
             android:gravity="center"
-            android:text="⌖&#10;Trip"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+            android:paddingTop="6dp"
+            android:text="Trip"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navAI"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/bg_ai_nav"
+            android:drawableTop="@drawable/ic_ai_glow"
             android:gravity="center"
-            android:text="✦&#10;AI"
-            android:textColor="#64748B"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="AI"
+            android:textColor="@color/accent_lime"
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navMonitor"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:drawableTop="@drawable/ic_monitor"
+            android:drawableTint="@color/text_secondary"
+            android:drawablePadding="4dp"
             android:gravity="center"
-            android:text="◉&#10;Monitor"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+            android:paddingTop="6dp"
+            android:text="Monitor"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navProfile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:drawableTop="@drawable/ic_profile"
+            android:drawableTint="@color/text_secondary"
+            android:drawablePadding="4dp"
             android:gravity="center"
-            android:text="●&#10;Profile"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
-
+            android:paddingTop="6dp"
+            android:text="Profile"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
     </LinearLayout>
-
 </LinearLayout>

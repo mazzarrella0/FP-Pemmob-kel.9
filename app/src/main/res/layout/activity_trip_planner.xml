@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bg_obsidian">
 
     <!-- AREA PETA DAN KONTROL -->
     <FrameLayout
@@ -20,10 +20,13 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="14dp"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="#FFFFFF"
-            android:elevation="6dp">
+            android:background="@drawable/bg_glass_card"
+            android:elevation="8dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -31,14 +34,14 @@
                 android:text="HEMATIN - Trip Planner"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="#122616" />
+                android:textColor="@color/text_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Peta dan lokasi perjalanan"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
         </LinearLayout>
@@ -49,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:layout_margin="12dp"
-            android:background="@drawable/bg_card"
+            android:background="@drawable/bg_glass_card"
             android:elevation="8dp"
             android:fillViewport="false">
 
@@ -67,9 +70,9 @@
                     android:inputType="text"
                     android:singleLine="true"
                     android:padding="12dp"
-                    android:textColor="#122616"
-                    android:textColorHint="#64748B"
-                    android:background="@drawable/bg_input" />
+                    android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
                 <Button
                     android:id="@+id/btnSearchDestination"
@@ -82,7 +85,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Ketuk peta untuk memilih tujuan"
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:paddingTop="8dp"
                     android:paddingBottom="10dp" />
@@ -92,7 +95,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Jarak dan estimasi waktu akan tampil di sini"
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:paddingBottom="10dp"
                     android:visibility="gone" />
@@ -104,8 +107,9 @@
                     android:hint="Konsumsi BBM (km/liter), contoh: 15"
                     android:inputType="numberDecimal"
                     android:singleLine="true"
-                    android:textColor="#122616"
-                    android:background="@drawable/bg_input" />
+                    android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
                 <EditText
                     android:id="@+id/etFuelPrice"
@@ -114,8 +118,9 @@
                     android:hint="Harga BBM per liter, contoh: 10000"
                     android:inputType="number"
                     android:singleLine="true"
-                    android:textColor="#122616"
-                    android:background="@drawable/bg_input" />
+                    android:background="@drawable/bg_input"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
                 <Button
                     android:id="@+id/btnCalculateFuel"
@@ -128,7 +133,7 @@
                     android:id="@+id/txtFuelEstimate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:paddingTop="8dp"
                     android:visibility="gone" />
@@ -149,9 +154,14 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="74dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/bg_navigation"
-        android:elevation="8dp"
+        android:elevation="12dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -161,9 +171,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌂&#10;Home"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_home"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Home"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navTrip"
@@ -171,9 +184,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌖&#10;Trip"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_trip"
+                    android:drawableTint="@color/accent_lime"
+                    android:drawablePadding="4dp"
+            android:text="Trip"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navAI"
@@ -181,10 +197,13 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="✦&#10;AI"
-            android:textColor="#64748B"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+                    android:drawableTop="@drawable/ic_ai_glow"
+                    android:background="@drawable/bg_ai_nav"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+            android:text="AI"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navMonitor"
@@ -192,9 +211,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="◉&#10;Monitor"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_monitor"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Monitor"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navProfile"
@@ -202,9 +224,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="●&#10;Profile"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_profile"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Profile"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
     </LinearLayout>
 

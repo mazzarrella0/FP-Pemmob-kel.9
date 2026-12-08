@@ -10,6 +10,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -88,7 +89,17 @@ public class TripHistoryActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(100, 116, 139));
+            boolean isAiNavigation = item.getId() == R.id.navAI;
+            item.setTextColor(isAiNavigation
+                    ? Color.rgb(180, 244, 58)
+                    : Color.rgb(148, 163, 184));
+            if (!isAiNavigation) {
+                item.setCompoundDrawableTintList(
+                        android.content.res.ColorStateList.valueOf(
+                                Color.rgb(148, 163, 184)
+                        )
+                );
+            }
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -97,7 +108,14 @@ public class TripHistoryActivity extends Activity {
             TextView selected = findViewById(selectedId);
 
             if (selected != null) {
-                selected.setTextColor(Color.rgb(46, 125, 50));
+                selected.setTextColor(Color.rgb(180, 244, 58));
+                if (selected.getId() != R.id.navAI) {
+                    selected.setCompoundDrawableTintList(
+                            android.content.res.ColorStateList.valueOf(
+                                    Color.rgb(180, 244, 58)
+                            )
+                    );
+                }
                 selected.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD
@@ -199,7 +217,7 @@ public class TripHistoryActivity extends Activity {
                     );
 
                     title.setTextSize(14);
-                    title.setTextColor(Color.rgb(18, 38, 22));
+                    title.setTextColor(Color.WHITE);
                     title.setTypeface(null, Typeface.BOLD);
 
                     header.addView(title);
@@ -222,8 +240,12 @@ public class TripHistoryActivity extends Activity {
                 android.graphics.drawable.GradientDrawable background =
                         new android.graphics.drawable.GradientDrawable();
 
-                background.setColor(Color.rgb(247, 244, 235));
-                background.setCornerRadius(dp(16));
+                background.setColor(Color.rgb(20, 34, 27));
+                background.setCornerRadius(dp(20));
+                background.setStroke(
+                        dp(1),
+                        Color.rgb(38, 61, 49)
+                );
 
                 card.setBackground(background);
 
@@ -235,16 +257,22 @@ public class TripHistoryActivity extends Activity {
                 titleRow.setOrientation(LinearLayout.HORIZONTAL);
                 titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
-                TextView icon = new TextView(
+                ImageView icon = new ImageView(
                         TripHistoryActivity.this
                 );
 
-                icon.setText(
-                        item.type == TYPE_TRIP ? "⛽" : "🚗"
+                icon.setImageResource(
+                        item.type == TYPE_TRIP
+                                ? R.drawable.ic_gas_station
+                                : R.drawable.ic_monitor
                 );
-
-                icon.setTextSize(21);
-                icon.setPadding(0, 0, dp(10), 0);
+                icon.setColorFilter(Color.rgb(180, 244, 58));
+                icon.setBackgroundResource(R.drawable.bg_icon_tile);
+                icon.setPadding(dp(11), dp(11), dp(11), dp(11));
+                LinearLayout.LayoutParams iconParams =
+                        new LinearLayout.LayoutParams(dp(46), dp(46));
+                iconParams.setMargins(0, 0, dp(12), 0);
+                icon.setLayoutParams(iconParams);
 
                 TextView title = new TextView(
                         TripHistoryActivity.this
@@ -257,7 +285,7 @@ public class TripHistoryActivity extends Activity {
                 );
 
                 title.setTextSize(15);
-                title.setTextColor(Color.rgb(18, 38, 22));
+                title.setTextColor(Color.WHITE);
                 title.setTypeface(null, Typeface.BOLD);
 
                 titleRow.addView(icon);
@@ -275,7 +303,7 @@ public class TripHistoryActivity extends Activity {
 
                 details.setText(detailText);
                 details.setTextSize(13);
-                details.setTextColor(Color.rgb(100, 116, 139));
+                details.setTextColor(Color.rgb(148, 163, 184));
                 details.setLineSpacing(dp(4), 1.0f);
                 details.setPadding(0, dp(12), 0, dp(8));
 
@@ -286,7 +314,7 @@ public class TripHistoryActivity extends Activity {
 
                 hint.setText("Tekan lama untuk menghapus");
                 hint.setTextSize(11);
-                hint.setTextColor(Color.rgb(100, 116, 139));
+                hint.setTextColor(Color.rgb(148, 163, 184));
 
                 card.addView(titleRow);
                 card.addView(details);

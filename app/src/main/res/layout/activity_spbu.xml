@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bg_obsidian">
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="#FFFFFF"
+        android:background="@color/bg_obsidian"
         android:fillViewport="true">
 
         <LinearLayout
@@ -24,7 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="SPBU Terdekat"
-                android:textColor="#122616"
+                android:textColor="@color/text_primary"
                 android:textSize="26sp"
                 android:textStyle="bold"/>
 
@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Temukan tempat pengisian BBM di sekitar lokasi Anda."
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="14sp"/>
 
             <!-- Location card -->
@@ -43,7 +43,7 @@
                 android:layout_marginTop="22dp"
                 android:orientation="vertical"
                 android:padding="18dp"
-                android:background="@drawable/bg_card">
+                android:background="@drawable/bg_glass_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -56,20 +56,20 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Lokasi Anda"
-                        android:textColor="#122616"
+                        android:textColor="@color/text_primary"
                         android:textSize="17sp"
                         android:textStyle="bold"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="#E8F5E9"
+                        android:background="@color/glass_surface_solid"
                         android:paddingStart="10dp"
                         android:paddingEnd="10dp"
                         android:paddingTop="5dp"
                         android:paddingBottom="5dp"
                         android:text="GPS"
-                        android:textColor="#2E7D32"
+                        android:textColor="@color/accent_lime"
                         android:textSize="11sp"
                         android:textStyle="bold"/>
 
@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:text="Menunggu lokasi GPS..."
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="14sp"/>
 
                 <Button
@@ -89,10 +89,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_marginTop="16dp"
-                    android:backgroundTint="#2E7D32"
+                    android:backgroundTint="@color/accent_lime"
                     android:text="Cari SPBU Terdekat"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/text_on_accent"
                     android:textSize="14sp"/>
 
             </LinearLayout>
@@ -110,7 +110,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Hasil Pencarian"
-                    android:textColor="#122616"
+                    android:textColor="@color/text_primary"
                     android:textSize="19sp"
                     android:textStyle="bold"/>
 
@@ -118,7 +118,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Radius 5 km"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp"/>
 
             </LinearLayout>
@@ -130,7 +130,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="14dp"
                 android:text="SPBU yang ditemukan akan ditampilkan di sini."
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"/>
 
             <!-- Dynamic SPBU cards -->
@@ -147,7 +147,7 @@
                 android:layout_marginBottom="12dp"
                 android:gravity="center"
                 android:text="Data lokasi bersumber dari OpenStreetMap."
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="11sp"/>
 
         </LinearLayout>
@@ -159,9 +159,14 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="74dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/bg_navigation"
-        android:elevation="8dp"
+        android:elevation="12dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -171,9 +176,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌂&#10;Home"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_home"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Home"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navTrip"
@@ -181,9 +189,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌖&#10;Trip"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_trip"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Trip"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navAI"
@@ -191,10 +202,13 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="✦&#10;AI"
-            android:textColor="#2E7D32"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+                    android:drawableTop="@drawable/ic_ai_glow"
+                    android:background="@drawable/bg_ai_nav"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+            android:text="AI"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navMonitor"
@@ -202,9 +216,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="◉&#10;Monitor"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_monitor"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Monitor"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
         <TextView
             android:id="@+id/navProfile"
@@ -212,9 +229,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="●&#10;Profile"
-            android:textColor="#64748B"
-            android:textSize="11sp" />
+                    android:drawableTop="@drawable/ic_profile"
+                    android:drawableTint="@color/text_secondary"
+                    android:drawablePadding="4dp"
+            android:text="Profile"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
 
     </LinearLayout>
 

@@ -462,7 +462,17 @@ public class SpbuActivity extends Activity {
 
         // Semua tombol kembali ke warna abu-abu
         for (TextView item : navItems) {
-            item.setTextColor(Color.rgb(100, 116, 139));
+            boolean isAiNavigation = item.getId() == R.id.navAI;
+            item.setTextColor(isAiNavigation
+                    ? Color.rgb(180, 244, 58)
+                    : Color.rgb(148, 163, 184));
+            if (!isAiNavigation) {
+                item.setCompoundDrawableTintList(
+                        android.content.res.ColorStateList.valueOf(
+                                Color.rgb(148, 163, 184)
+                        )
+                );
+            }
             item.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 
@@ -471,7 +481,14 @@ public class SpbuActivity extends Activity {
             TextView selected = findViewById(selectedId);
 
             if (selected != null) {
-                selected.setTextColor(Color.rgb(46, 125, 50));
+                selected.setTextColor(Color.rgb(180, 244, 58));
+                if (selected.getId() != R.id.navAI) {
+                    selected.setCompoundDrawableTintList(
+                            android.content.res.ColorStateList.valueOf(
+                                    Color.rgb(180, 244, 58)
+                            )
+                    );
+                }
                 selected.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD
@@ -547,7 +564,8 @@ public class SpbuActivity extends Activity {
                     cardPadding,
                     cardPadding
             );
-            card.setBackgroundResource(R.drawable.bg_card);
+            card.setBackgroundResource(R.drawable.bg_glass_card);
+            card.setElevation(5 * density);
 
             LinearLayout.LayoutParams cardParams =
                     new LinearLayout.LayoutParams(
@@ -566,7 +584,7 @@ public class SpbuActivity extends Activity {
             TextView name = new TextView(this);
             name.setText(item.name);
             name.setTextSize(16);
-            name.setTextColor(0xFF122616);
+            name.setTextColor(0xFFFFFFFF);
             name.setTypeface(null, android.graphics.Typeface.BOLD);
             name.setMaxLines(2);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -585,7 +603,7 @@ public class SpbuActivity extends Activity {
                 TextView nearestLabel = new TextView(this);
                 nearestLabel.setText("TERDEKAT");
                 nearestLabel.setTextSize(10);
-                nearestLabel.setTextColor(0xFF2E7D32);
+                nearestLabel.setTextColor(0xFFB4F43A);
                 nearestLabel.setTypeface(
                         null,
                         android.graphics.Typeface.BOLD
@@ -600,7 +618,11 @@ public class SpbuActivity extends Activity {
                 android.graphics.drawable.GradientDrawable labelBackground =
                         new android.graphics.drawable.GradientDrawable();
 
-                labelBackground.setColor(0xFFE8F5E9);
+                labelBackground.setColor(0xFF1F3629);
+                labelBackground.setStroke(
+                        Math.max(1, (int) density),
+                        0xFF263D31
+                );
                 labelBackground.setCornerRadius(20 * density);
 
                 nearestLabel.setBackground(labelBackground);
@@ -611,7 +633,7 @@ public class SpbuActivity extends Activity {
             TextView subtitle = new TextView(this);
             subtitle.setText("Lokasi pengisian bahan bakar");
             subtitle.setTextSize(12);
-            subtitle.setTextColor(0xFF64748B);
+            subtitle.setTextColor(0xFF94A3B8);
             subtitle.setPadding(0, (int) (5 * density), 0, 0);
 
             // Jarak dari pengguna
@@ -635,7 +657,7 @@ public class SpbuActivity extends Activity {
 
             distance.setText(distanceText);
             distance.setTextSize(13);
-            distance.setTextColor(0xFF2E7D32);
+            distance.setTextColor(0xFFB4F43A);
             distance.setTypeface(
                     null,
                     android.graphics.Typeface.BOLD
@@ -652,9 +674,9 @@ public class SpbuActivity extends Activity {
             navigateButton.setText("Navigasi ke SPBU");
             navigateButton.setAllCaps(false);
             navigateButton.setTextSize(13);
-            navigateButton.setTextColor(0xFFFFFFFF);
+            navigateButton.setTextColor(0xFF09100C);
             navigateButton.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(0xFF2E7D32)
+                    android.content.res.ColorStateList.valueOf(0xFFB4F43A)
             );
 
             LinearLayout.LayoutParams buttonParams =
