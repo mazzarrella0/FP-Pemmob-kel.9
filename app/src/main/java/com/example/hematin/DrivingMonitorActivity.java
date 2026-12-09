@@ -1143,25 +1143,45 @@ public class DrivingMonitorActivity extends Activity
         }
         requestedEcoAdviceSessionId = sessionId;
 
+        String fallbackReport = buildFallbackEcoReport(
+                ecoScore,
+                ecoCategory,
+                distanceMeters,
+                accelerationCount,
+                decelerationCount,
+                fallbackTip
+        );
+
         if (ecoAdviceModel == null) {
             showEcoAdviceFailure(
-                    fallbackTip,
+                    fallbackReport,
                     new IllegalStateException("Model AI belum siap.")
             );
             return;
         }
 
         txtEcoTip.setText(
-                fallbackTip + "\n\nHEMATIN AI sedang menyusun saran..."
+                fallbackReport + "\n\nAnalisis AI sedang disusun..."
         );
 
-        String prompt = "Buat satu saran Eco-Driving singkat dalam bahasa Indonesia "
-                + "berdasarkan metrik sesi berikut. Gunakan hanya data yang diberikan; "
-                + "jangan hitung ulang atau mengubah skor/kategori, jangan mengarang "
-                + "konsumsi/penghematan BBM, dan jangan menyarankan tindakan yang "
-                + "mengurangi keselamatan. Berikan 1-2 kalimat praktis, tanpa "
-                + "judul atau markdown. Jika data belum cukup untuk saran spesifik, "
-                + "berikan saran umum yang aman.\n\n"
+        String prompt = "Buat laporan Eco-Driving dalam bahasa Indonesia berdasarkan "
+                + "hanya metrik sesi di bawah. Jangan hitung ulang atau mengubah skor "
+                + "dan kategori. Jangan menyimpulkan konsumsi BBM aktual, kondisi jalan, "
+                + "atau penyebab yang tidak ada di data. Jangan mengklaim perbandingan "
+                + "dengan perjalanan sebelumnya. Utamakan keselamatan dan jangan "
+                + "menyarankan tindakan yang melanggar aturan lalu lintas.\n\n"
+                + "Gunakan format teks biasa berikut, dengan judul persis seperti ini:\n"
+                + "Analisis perjalanan\n"
+                + "[Ringkas pola berdasarkan skor dan jumlah kejadian dalam 1-2 kalimat. "
+                + "Jelaskan bahwa skor mencerminkan pola perubahan kecepatan, bukan "
+                + "pengukuran BBM aktual.]\n\n"
+                + "Saran untuk perjalanan berikutnya:\n"
+                + "• [Saran praktis dan spesifik]\n"
+                + "• [Saran praktis dan aman]\n"
+                + "• [Saran tambahan bila relevan]\n"
+                + "Jangan gunakan markdown, jangan mengarang angka, dan buat saran "
+                + "yang relevan dengan metrik. Jika pola tidak cukup jelas, berikan "
+                + "saran berkendara hemat yang umum dan aman.\n\n"
                 + "Skor Eco-Driving: " + ecoScore + "/100\n"
                 + "Kategori: " + ecoCategory + "\n"
                 + String.format(
@@ -1185,7 +1205,7 @@ public class DrivingMonitorActivity extends Activity
         try {
             response = ecoAdviceModel.generateContent(content);
         } catch (IllegalStateException error) {
-            showEcoAdviceFailure(fallbackTip, error);
+            showEcoAdviceFailure(fallbackReport, error);
             return;
         }
 
@@ -1194,28 +1214,33 @@ public class DrivingMonitorActivity extends Activity
                 new FutureCallback<GenerateContentResponse>() {
                     @Override
                     public void onSuccess(GenerateContentResponse result) {
-                        String advice = result == null ? null : result.getText();
-                        if (advice == null
-                                || advice.trim().isEmpty()
-                                || advice.trim().length() > 500) {
+                        String report = result == null ? null : result.getText();
+                        if (report == null
+                                || report.trim().isEmpty()
+                                || report.trim().length() > 900
+                                || !report.contains("Analisis perjalanan")
+                                || !report.contains(
+                                        "Saran untuk perjalanan berikutnya"
+                                )) {
                             showEcoAdviceFailure(
-                                    fallbackTip,
+                                    fallbackReport,
                                     new IllegalStateException(
-                                            "Respons saran AI kosong atau terlalu panjang."
+                                            "Respons analisis AI tidak lengkap atau "
+                                                    + "terlalu panjang."
                                     )
                             );
                             return;
                         }
 
-                        String cleanAdvice = advice.trim();
+                        String cleanReport = report.trim();
                         boolean saved = saveEcoAdviceToHistory(
                                 sessionId,
-                                cleanAdvice
+                                cleanReport
                         );
                         if (!saved) {
                             Log.e(
                                     TAG,
-                                    "Saran AI untuk sesi " + sessionId
+                                    "Analisis AI untuk sesi " + sessionId
                                             + " tidak berhasil disimpan."
                             );
                         }
@@ -1224,44 +1249,70 @@ public class DrivingMonitorActivity extends Activity
                             if (isFinishing() || isDestroyed() || txtEcoTip == null) {
                                 return;
                             }
-                            String label = saved
-                                    ? "Saran dari HEMATIN AI:\n"
-                                    : "Saran AI (belum tersimpan):\n";
-                            txtEcoTip.setText(label + cleanAdvice);
+                            String reportText = saved
+                                    ? cleanReport
+                                    : "Analisis AI belum tersimpan.\n\n" + cleanReport;
+                            txtEcoTip.setText(reportText);
                         });
                     }
 
                     @Override
                     public void onFailure(Throwable error) {
-                        showEcoAdviceFailure(fallbackTip, error);
+                        showEcoAdviceFailure(fallbackReport, error);
                     }
                 },
                 MoreExecutors.directExecutor()
         );
     }
 
-    private boolean saveEcoAdviceToHistory(long sessionId, String advice) {
+    private String buildFallbackEcoReport(
+            int ecoScore,
+            String ecoCategory,
+            float distanceMeters,
+            int accelerationCount,
+            int decelerationCount,
+            String fallbackTip) {
+
+        String analysis = String.format(
+                Locale.getDefault(),
+                "Selama %.2f km terdeteksi %d akselerasi dan %d deselerasi. "
+                        + "Skor %d/100 (%s) menggambarkan pola perubahan kecepatan, "
+                        + "bukan pengukuran konsumsi BBM aktual.",
+                distanceMeters / 1000f,
+                accelerationCount,
+                decelerationCount,
+                ecoScore,
+                ecoCategory
+        );
+
+        return "Analisis perjalanan\n"
+                + analysis
+                + "\n\nSaran untuk perjalanan berikutnya:\n• "
+                + fallbackTip;
+    }
+
+    private boolean saveEcoAdviceToHistory(long sessionId, String report) {
         TripHistoryDatabase database =
                 new TripHistoryDatabase(getApplicationContext());
         try {
-            return database.updateMonitoringEcoTip(sessionId, advice);
+            return database.updateMonitoringEcoTip(sessionId, report);
         } catch (SQLiteException error) {
-            Log.e(TAG, "Gagal menyimpan saran AI ke riwayat.", error);
+            Log.e(TAG, "Gagal menyimpan analisis AI ke riwayat.", error);
             return false;
         } finally {
             database.close();
         }
     }
 
-    private void showEcoAdviceFailure(String fallbackTip, Throwable error) {
-        Log.e(TAG, "Gagal membuat saran Eco-Driving dengan AI.", error);
+    private void showEcoAdviceFailure(String fallbackReport, Throwable error) {
+        Log.e(TAG, "Gagal membuat analisis Eco-Driving dengan AI.", error);
         runOnUiThread(() -> {
             if (isFinishing() || isDestroyed() || txtEcoTip == null) {
                 return;
             }
             txtEcoTip.setText(
-                    fallbackTip
-                            + "\n\nSaran AI tidak tersedia; saran dasar tetap ditampilkan."
+                    fallbackReport
+                            + "\n\nAnalisis AI tidak tersedia; laporan lokal tetap ditampilkan."
             );
         });
     }

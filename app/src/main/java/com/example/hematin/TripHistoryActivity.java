@@ -565,7 +565,7 @@ public class TripHistoryActivity extends Activity {
                                         + (ecoScore >= 0 ? ecoScore + "/100" : "Data belum cukup")
                                         + "\nKategori: "
                                         + (ecoCategory != null ? ecoCategory : "Belum tersedia")
-                                        + "\nSaran: "
+                                        + "\n\n"
                                         + (ecoTip != null ? ecoTip : "Belum tersedia")
 
                                         + "\n\nTekan lama untuk menghapus";
