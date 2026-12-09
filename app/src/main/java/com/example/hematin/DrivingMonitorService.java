@@ -531,28 +531,40 @@ public class DrivingMonitorService extends Service
 
         if (accelerationEvents == 0 && decelerationEvents == 0) {
 
-            return "Pola perubahan kecepatan terpantau stabil. "
-                    + "Pertahankan akselerasi bertahap dan antisipasi kondisi jalan.";
+            return "Belum ada perubahan kecepatan signifikan yang terdeteksi. "
+                    + "Pertahankan kecepatan yang stabil dan sesuai kondisi jalan. "
+                    + "Akselerasikan kendaraan secara bertahap.";
         }
 
         if (accelerationRate > decelerationRate
                 && accelerationRate > 3f) {
 
-            return "Akselerasi cukup sering terdeteksi. "
-                    + "Cobalah meningkatkan kecepatan secara bertahap "
-                    + "ketika kondisi jalan memungkinkan.";
+            return "Akselerasi lebih sering terdeteksi pada sesi ini "
+                    + "(" + accelerationEvents + " kali, dibandingkan "
+                    + decelerationEvents + " kali deselerasi). "
+                    + "Untuk membantu menghemat BBM, tekan pedal gas secara "
+                    + "bertahap dan hindari menambah kecepatan secara mendadak. "
+                    + "Pertahankan kecepatan yang stabil sesuai batas dan "
+                    + "kondisi jalan.";
         }
 
         if (decelerationRate > accelerationRate
                 && decelerationRate > 3f) {
 
-            return "Deselerasi cukup sering terdeteksi. "
-                    + "Jaga jarak aman dan antisipasi kondisi lalu lintas "
-                    + "agar pengereman dapat dilakukan lebih bertahap.";
+            return "Deselerasi lebih sering terdeteksi pada sesi ini "
+                    + "(" + decelerationEvents + " kali, dibandingkan "
+                    + accelerationEvents + " kali akselerasi). "
+                    + "Untuk membantu menghemat BBM, jaga jarak aman dan "
+                    + "antisipasi lampu lalu lintas atau kepadatan dari jauh. "
+                    + "Lepas pedal gas secara bertahap dan lakukan pengereman "
+                    + "halus bila aman. Prioritaskan keselamatan dan kondisi jalan.";
         }
 
-        return "Pertahankan kecepatan yang sesuai kondisi jalan. "
-                + "Usahakan akselerasi dan pengereman dilakukan secara bertahap.";
+        return "Perubahan akselerasi dan deselerasi relatif seimbang pada sesi ini. "
+                + "Untuk membantu menghemat BBM, usahakan kecepatan tetap stabil, "
+                + "akselerasikan kendaraan secara bertahap, dan antisipasi kondisi "
+                + "jalan agar tidak perlu sering mengerem. Selalu patuhi batas "
+                + "kecepatan dan utamakan keselamatan.";
     }
 
 
