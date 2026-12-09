@@ -790,6 +790,7 @@ public class TripPlannerActivity extends Activity {
 
             // Menghitung estimasi biaya
             double totalCost = fuelNeeded * fuelPrice;
+            TripEstimateStorage.saveLatestCost(this, totalCost);
 
             java.text.NumberFormat numberFormat =
                     java.text.NumberFormat.getNumberInstance(

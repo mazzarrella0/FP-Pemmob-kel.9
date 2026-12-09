@@ -55,6 +55,7 @@ public class FuelCalculatorActivity extends Activity {
 
             double fuelNeeded = distance / efficiency;
             double totalCost = fuelNeeded * fuelPrice;
+            TripEstimateStorage.saveLatestCost(this, totalCost);
 
             NumberFormat decimalFormat =
                     NumberFormat.getNumberInstance(new Locale("id", "ID"));
