@@ -68,6 +68,7 @@ public class DrivingMonitorService extends Service
     public static final String EXTRA_ECO_SCORE = "eco_score";
     public static final String EXTRA_ECO_CATEGORY = "eco_category";
     public static final String EXTRA_ECO_TIP = "eco_tip";
+    public static final String EXTRA_SESSION_ID = "session_id";
 
     private static final int NOTIFICATION_ID = 2001;
     private static final String CHANNEL_ID = "hematin_monitoring";
@@ -86,6 +87,7 @@ public class DrivingMonitorService extends Service
 
     private boolean isMonitoring = false;
     private boolean sessionSaved = false;
+    private long savedSessionId = -1L;
 
     private float[] gravity = new float[3];
     private boolean gravityInitialized = false;
@@ -286,6 +288,7 @@ public class DrivingMonitorService extends Service
     private void resetSessionData() {
 
         sessionSaved = false;
+        savedSessionId = -1L;
 
         monitoringStartTime = SystemClock.elapsedRealtime();
         totalDurationSeconds = 0L;
@@ -840,6 +843,10 @@ public class DrivingMonitorService extends Service
         update.putExtra(EXTRA_ECO_SCORE, ecoScore);
         update.putExtra(EXTRA_ECO_CATEGORY, ecoCategory);
         update.putExtra(EXTRA_ECO_TIP, ecoTip);
+        update.putExtra(
+                EXTRA_SESSION_ID,
+                sessionSaved ? savedSessionId : -1L
+        );
 
         sendBroadcast(update);
     }
@@ -887,7 +894,7 @@ public class DrivingMonitorService extends Service
         String ecoCategory = getEcoCategory(ecoScore);
         String ecoTip = getEcoTip();
 
-        boolean success = historyDatabase.insertMonitoringSession(
+        long sessionId = historyDatabase.insertMonitoringSession(
                 totalDurationSeconds,
                 totalDistanceMeters,
                 averageSpeed,
@@ -900,8 +907,9 @@ public class DrivingMonitorService extends Service
                 createdAt
         );
 
-        if (success) {
+        if (sessionId != -1L) {
             sessionSaved = true;
+            savedSessionId = sessionId;
         }
     }
 

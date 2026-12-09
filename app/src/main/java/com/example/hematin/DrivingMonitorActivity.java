@@ -18,10 +18,23 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Looper;
+import android.util.Log;
 
 import android.graphics.Color;
+import android.database.sqlite.SQLiteException;
 
 import androidx.core.app.ActivityCompat;
+
+import com.google.firebase.ai.FirebaseAI;
+import com.google.firebase.ai.GenerativeModel;
+import com.google.firebase.ai.java.GenerativeModelFutures;
+import com.google.firebase.ai.type.Content;
+import com.google.firebase.ai.type.GenerateContentResponse;
+import com.google.firebase.ai.type.GenerativeBackend;
+import com.google.common.util.concurrent.FutureCallback;
+import com.google.common.util.concurrent.Futures;
+import com.google.common.util.concurrent.ListenableFuture;
+import com.google.common.util.concurrent.MoreExecutors;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
@@ -128,6 +141,9 @@ public class DrivingMonitorActivity extends Activity
     private TextView txtEcoTip;
     private TextView txtLightAnalysis;
     private TextView txtLightRecommendation;
+    private GenerativeModelFutures ecoAdviceModel;
+    private long requestedEcoAdviceSessionId = -1L;
+    private static final String TAG = "DrivingMonitorActivity";
 
 
     @Override
@@ -136,6 +152,7 @@ public class DrivingMonitorActivity extends Activity
         setContentView(R.layout.activity_driving_monitor);
         setupFiveButtonNavigation(R.id.navMonitor);
         historyDatabase = new TripHistoryDatabase(this);
+        initializeEcoAdviceModel();
         txtGpsSpeed = findViewById(R.id.txtGpsSpeed);
         txtSpeedAnalysis = findViewById(R.id.txtSpeedAnalysis);
         txtDrivingBehavior = findViewById(R.id.txtDrivingBehavior);
@@ -1098,6 +1115,157 @@ public class DrivingMonitorActivity extends Activity
         super.onPause();
     }
 
+    private void initializeEcoAdviceModel() {
+        try {
+            GenerativeModel firebaseAI = FirebaseAI.getInstance(
+                    GenerativeBackend.googleAI()
+            ).generativeModel("gemini-3.5-flash-lite");
+            ecoAdviceModel = GenerativeModelFutures.from(firebaseAI);
+        } catch (IllegalStateException error) {
+            Log.e(TAG, "Firebase AI tidak dapat diinisialisasi.", error);
+        }
+    }
+
+    private void requestEcoAdvice(
+            long sessionId,
+            int ecoScore,
+            String ecoCategory,
+            float distanceMeters,
+            long durationSeconds,
+            float averageSpeed,
+            float maximumSpeed,
+            int accelerationCount,
+            int decelerationCount,
+            String fallbackTip) {
+
+        if (sessionId == requestedEcoAdviceSessionId) {
+            return;
+        }
+        requestedEcoAdviceSessionId = sessionId;
+
+        if (ecoAdviceModel == null) {
+            showEcoAdviceFailure(
+                    fallbackTip,
+                    new IllegalStateException("Model AI belum siap.")
+            );
+            return;
+        }
+
+        txtEcoTip.setText(
+                fallbackTip + "\n\nHEMATIN AI sedang menyusun saran..."
+        );
+
+        String prompt = "Buat satu saran Eco-Driving singkat dalam bahasa Indonesia "
+                + "berdasarkan metrik sesi berikut. Gunakan hanya data yang diberikan; "
+                + "jangan hitung ulang atau mengubah skor/kategori, jangan mengarang "
+                + "konsumsi/penghematan BBM, dan jangan menyarankan tindakan yang "
+                + "mengurangi keselamatan. Berikan 1-2 kalimat praktis, tanpa "
+                + "judul atau markdown. Jika data belum cukup untuk saran spesifik, "
+                + "berikan saran umum yang aman.\n\n"
+                + "Skor Eco-Driving: " + ecoScore + "/100\n"
+                + "Kategori: " + ecoCategory + "\n"
+                + String.format(
+                        Locale.US,
+                        "Jarak: %.2f km\nDurasi: %d detik\n"
+                                + "Kecepatan rata-rata: %.1f km/jam\n"
+                                + "Kecepatan maksimum: %.1f km/jam\n",
+                        distanceMeters / 1000f,
+                        durationSeconds,
+                        averageSpeed,
+                        maximumSpeed
+                )
+                + "Jumlah akselerasi terdeteksi: " + accelerationCount + "\n"
+                + "Jumlah deselerasi terdeteksi: " + decelerationCount;
+
+        Content content = new Content.Builder()
+                .addText(prompt)
+                .build();
+
+        ListenableFuture<GenerateContentResponse> response;
+        try {
+            response = ecoAdviceModel.generateContent(content);
+        } catch (IllegalStateException error) {
+            showEcoAdviceFailure(fallbackTip, error);
+            return;
+        }
+
+        Futures.addCallback(
+                response,
+                new FutureCallback<GenerateContentResponse>() {
+                    @Override
+                    public void onSuccess(GenerateContentResponse result) {
+                        String advice = result == null ? null : result.getText();
+                        if (advice == null
+                                || advice.trim().isEmpty()
+                                || advice.trim().length() > 500) {
+                            showEcoAdviceFailure(
+                                    fallbackTip,
+                                    new IllegalStateException(
+                                            "Respons saran AI kosong atau terlalu panjang."
+                                    )
+                            );
+                            return;
+                        }
+
+                        String cleanAdvice = advice.trim();
+                        boolean saved = saveEcoAdviceToHistory(
+                                sessionId,
+                                cleanAdvice
+                        );
+                        if (!saved) {
+                            Log.e(
+                                    TAG,
+                                    "Saran AI untuk sesi " + sessionId
+                                            + " tidak berhasil disimpan."
+                            );
+                        }
+
+                        runOnUiThread(() -> {
+                            if (isFinishing() || isDestroyed() || txtEcoTip == null) {
+                                return;
+                            }
+                            String label = saved
+                                    ? "Saran dari HEMATIN AI:\n"
+                                    : "Saran AI (belum tersimpan):\n";
+                            txtEcoTip.setText(label + cleanAdvice);
+                        });
+                    }
+
+                    @Override
+                    public void onFailure(Throwable error) {
+                        showEcoAdviceFailure(fallbackTip, error);
+                    }
+                },
+                MoreExecutors.directExecutor()
+        );
+    }
+
+    private boolean saveEcoAdviceToHistory(long sessionId, String advice) {
+        TripHistoryDatabase database =
+                new TripHistoryDatabase(getApplicationContext());
+        try {
+            return database.updateMonitoringEcoTip(sessionId, advice);
+        } catch (SQLiteException error) {
+            Log.e(TAG, "Gagal menyimpan saran AI ke riwayat.", error);
+            return false;
+        } finally {
+            database.close();
+        }
+    }
+
+    private void showEcoAdviceFailure(String fallbackTip, Throwable error) {
+        Log.e(TAG, "Gagal membuat saran Eco-Driving dengan AI.", error);
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed() || txtEcoTip == null) {
+                return;
+            }
+            txtEcoTip.setText(
+                    fallbackTip
+                            + "\n\nSaran AI tidak tersedia; saran dasar tetap ditampilkan."
+            );
+        });
+    }
+
 
     private void setupMonitoringReceiver() {
 
@@ -1145,6 +1313,10 @@ public class DrivingMonitorActivity extends Activity
 
                 String ecoTip = intent.getStringExtra(
                         DrivingMonitorService.EXTRA_ECO_TIP
+                );
+                long sessionId = intent.getLongExtra(
+                        DrivingMonitorService.EXTRA_SESSION_ID,
+                        -1L
                 );
 
                 if (ecoScore >= 0) {
@@ -1248,6 +1420,24 @@ public class DrivingMonitorActivity extends Activity
                         average,
                         maximum
                 ));
+
+                if (!isMonitoring
+                        && sessionId > 0L
+                        && ecoScore >= 0
+                        && ecoTip != null) {
+                    requestEcoAdvice(
+                            sessionId,
+                            ecoScore,
+                            ecoCategory,
+                            distance,
+                            duration,
+                            average,
+                            maximum,
+                            accelerationCount,
+                            decelerationCount,
+                            ecoTip
+                    );
+                }
 
                 if (isMonitoring) {
 

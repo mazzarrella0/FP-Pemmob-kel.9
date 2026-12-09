@@ -156,7 +156,7 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
         return result != -1;
     }
 
-    public boolean insertMonitoringSession(
+    public long insertMonitoringSession(
             long durationSeconds,
             float distanceMeters,
             float averageSpeed,
@@ -185,7 +185,21 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
 
         long result = db.insert(TABLE_MONITORING, null, values);
 
-        return result != -1;
+        return result;
+    }
+
+    public boolean updateMonitoringEcoTip(long sessionId, String ecoTip) {
+        ContentValues values = new ContentValues();
+        values.put("eco_tip", ecoTip);
+
+        int updatedRows = getWritableDatabase().update(
+                TABLE_MONITORING,
+                values,
+                "id = ?",
+                new String[]{String.valueOf(sessionId)}
+        );
+
+        return updatedRows > 0;
     }
 
 
