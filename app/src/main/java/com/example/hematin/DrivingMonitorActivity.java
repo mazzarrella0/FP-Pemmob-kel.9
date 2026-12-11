@@ -182,7 +182,7 @@ public class DrivingMonitorActivity extends Activity
         btnStartMonitoring = findViewById(R.id.btnStartMonitoring);
         btnStopMonitoring = findViewById(R.id.btnStopMonitoring);
 
-        // Mengakses sensor HP
+        // Cek ketersediaan sensor untuk UI; listener pembacaan aktif didaftarkan oleh DrivingMonitorService.
         sensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
 
         accelerometer = sensorManager.getDefaultSensor(
@@ -691,6 +691,7 @@ public class DrivingMonitorActivity extends Activity
         speedChart.invalidate();
     }
 
+    // DRIVING MONITOR - MULAI: cek izin lokasi/notifikasi, reset grafik, lalu mulai DrivingMonitorService.
     private void startMonitoring() {
 
         // Meminta izin notifikasi pada Android 13 ke atas
@@ -765,6 +766,7 @@ public class DrivingMonitorActivity extends Activity
         btnStopMonitoring.setEnabled(true);
     }
 
+    // DRIVING MONITOR - BERHENTI: minta Service menghentikan GPS/sensor dan menyimpan ringkasan sesi.
     private void stopMonitoring() {
 
         Intent serviceIntent = new Intent(
@@ -812,6 +814,7 @@ public class DrivingMonitorActivity extends Activity
         ));
     }
 
+    // CALLBACK SENSOR LAMA: tidak didaftarkan di Activity; alur aktif membaca sensor ada di DrivingMonitorService.onSensorChanged().
     @Override
     public void onSensorChanged(SensorEvent event) {
 
@@ -1126,6 +1129,7 @@ public class DrivingMonitorActivity extends Activity
         }
     }
 
+    // SARAN ECO-DRIVING AI: kirim ringkasan sesi tersimpan ke Firebase AI; skor tetap dihitung lokal oleh Service.
     private void requestEcoAdvice(
             long sessionId,
             int ecoScore,
@@ -1318,6 +1322,7 @@ public class DrivingMonitorActivity extends Activity
     }
 
 
+    // PENERIMA DATA MONITORING: baca broadcast Service untuk memperbarui kartu sensor, metrik, grafik, dan laporan AI.
     private void setupMonitoringReceiver() {
 
         monitoringReceiver = new BroadcastReceiver() {

@@ -90,6 +90,7 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
     // INSERT RIWAYAT ESTIMASI BBM
     // =====================================
 
+    // RIWAYAT ESTIMASI BBM: simpan tujuan, rute, efisiensi, kebutuhan BBM, biaya, dan waktu ke SQLite.
     public boolean insertTrip(
             String destination,
             double distance,
@@ -156,6 +157,7 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
         return result != -1;
     }
 
+    // RIWAYAT DRIVING MONITOR: simpan ringkasan GPS, jumlah kejadian, skor, kategori, dan saran awal per sesi.
     public long insertMonitoringSession(
             long durationSeconds,
             float distanceMeters,
@@ -188,6 +190,7 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
         return result;
     }
 
+    // LAPORAN AI ECO-DRIVING: perbarui saran pada baris sesi yang sama menggunakan ID sesi.
     public boolean updateMonitoringEcoTip(long sessionId, String ecoTip) {
         ContentValues values = new ContentValues();
         values.put("eco_tip", ecoTip);
@@ -268,6 +271,7 @@ public class TripHistoryDatabase extends SQLiteOpenHelper {
     // KONTEKS DATA UNTUK AI
     // =====================================
 
+    // KONTEKS AI ASSISTANT: rangkum data riwayat aplikasi agar dapat disertakan dalam prompt pertanyaan pengguna.
     public String getAiContext() {
 
         StringBuilder context = new StringBuilder();

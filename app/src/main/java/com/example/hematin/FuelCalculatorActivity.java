@@ -30,6 +30,7 @@ public class FuelCalculatorActivity extends Activity {
         btnCalculate.setOnClickListener(v -> calculateFuel());
     }
 
+    // KALKULATOR BBM: validasi input -> hitung liter dan biaya -> simpan biaya terakhir untuk Dashboard.
     private void calculateFuel() {
         String distanceText = inputDistance.getText().toString().trim();
         String efficiencyText = inputEfficiency.getText().toString().trim();

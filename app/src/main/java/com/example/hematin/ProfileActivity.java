@@ -192,6 +192,7 @@ public class ProfileActivity extends AppCompatActivity {
         layoutProfileEdit.setVisibility(LinearLayout.VISIBLE);
     }
 
+    // PROFIL KENDARAAN: validasi data pengguna/kendaraan -> simpan preferensi ke SharedPreferences -> perbarui tampilan.
     private void saveProfile() {
 
         String name = etProfileName.getText().toString().trim();

@@ -108,6 +108,7 @@ public class AiAssistantActivity extends Activity {
     }
 
 
+    // AI ASSISTANT: validasi pertanyaan -> gabungkan konteks riwayat -> minta jawaban Firebase AI -> tampilkan di chat.
     private void sendQuestion() {
 
         if (isGenerating) {

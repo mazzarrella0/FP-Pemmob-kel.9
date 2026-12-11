@@ -134,6 +134,7 @@ public class SpbuActivity extends Activity {
         }
     }
 
+    // SPBU TERDEKAT - LOKASI: ambil lokasi perangkat, lalu teruskan koordinat ke pencarian SPBU.
     private void getCurrentLocation() {
 
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -180,6 +181,7 @@ public class SpbuActivity extends Activity {
     }
 
 
+    // SPBU TERDEKAT - PENCARIAN: minta data amenity=fuel dalam radius 5 km, hitung jarak, lalu tampilkan hasil.
     private void searchNearbySpbu(Location location) {
 
         if (isSearching) {

@@ -13,6 +13,7 @@
         android:fillViewport="true"
         android:scrollbars="none">
 
+        <!-- DASHBOARD: konten utama berisi estimasi, pintasan fitur, dan riwayat. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -80,6 +81,7 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
+            <!-- KARTU ESTIMASI BIAYA: nominal terbaru dan pintasan ke Kalkulator BBM. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -133,6 +135,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- JUDUL BAGIAN: mengawali daftar pintasan fitur utama. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -163,6 +166,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- PINTASAN FITUR: Trip Planner, Driving Monitor, AI Assistant, dan pencarian SPBU. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -271,6 +275,7 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- NAVIGASI BAWAH: pintasan Home, Trip, AI, Monitor, dan Profil. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="74dp"

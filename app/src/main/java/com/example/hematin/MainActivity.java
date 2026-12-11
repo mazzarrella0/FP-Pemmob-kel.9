@@ -75,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
         navProfile = findViewById(R.id.navProfile);
     }
 
+    // DASHBOARD: muat estimasi biaya terakhir agar hasil kalkulasi tampil kembali saat Home dibuka.
     private void updateDashboardEstimate() {
         Double latestCost = TripEstimateStorage.getLatestCost(this);
         if (latestCost == null) {
@@ -87,6 +88,7 @@ public class MainActivity extends AppCompatActivity {
         tvEstimatedCost.setText(currencyFormat.format(latestCost));
     }
 
+    // NAVIGASI FITUR: setiap kartu dashboard membuka Activity fitur yang sesuai.
     private void setupClickListeners() {
 
         btnTripPlanner.setOnClickListener(v -> {

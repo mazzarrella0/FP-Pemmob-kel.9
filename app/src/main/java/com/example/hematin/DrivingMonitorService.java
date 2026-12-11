@@ -214,6 +214,7 @@ public class DrivingMonitorService extends Service
         return START_NOT_STICKY;
     }
 
+    // DRIVING MONITOR: mulai layanan foreground, daftarkan sensor yang tersedia, lalu aktifkan pembacaan GPS.
     private void startMonitoring() {
 
         if (ActivityCompat.checkSelfPermission(
@@ -334,6 +335,7 @@ public class DrivingMonitorService extends Service
         lightText = "Menunggu data Light Sensor...";
     }
 
+    // GPS PERJALANAN: hitung jarak dan kecepatan dari lokasi, lalu teruskan ke analisis perilaku berkendara.
     private void processLocation(Location location) {
 
         float rawSpeedKmh = location.hasSpeed()
@@ -385,6 +387,7 @@ public class DrivingMonitorService extends Service
                 (SystemClock.elapsedRealtime() - monitoringStartTime) / 1000L;
     }
 
+    // ANALISIS KECEPATAN GPS: perubahan kecepatan memicu hitungan akselerasi/deselerasi untuk skor Eco-Driving.
     private void updateSpeedAnalysis(
             float currentSpeed,
             long currentTimestamp) {
@@ -480,6 +483,7 @@ public class DrivingMonitorService extends Service
                         + " kali\n\n" + evaluation;
     }
 
+    // SKOR ECO-DRIVING: normalisasi jumlah kejadian per 10 km dan batasi skor minimum sesuai rumus aplikasi.
     private int calculateEcoScore() {
 
         float distanceKm = totalDistanceMeters / 1000f;
@@ -572,6 +576,7 @@ public class DrivingMonitorService extends Service
 
 
 
+    // SENSOR CAHAYA: ubah nilai lux menjadi kategori pencahayaan dan rekomendasi umum berbasis aturan.
     private void analyzeLightCondition(float lux) {
 
         currentLightLux = lux;
@@ -658,6 +663,7 @@ public class DrivingMonitorService extends Service
 
         if (type == Sensor.TYPE_ACCELEROMETER) {
 
+            // SENSOR ACCELEROMETER: baca sumbu X/Y/Z, pisahkan gravitasi, kalibrasi noise, lalu klasifikasikan gerakan dan percepatan linear.
             float x = event.values[0];
             float y = event.values[1];
             float z = event.values[2];
@@ -754,6 +760,7 @@ public class DrivingMonitorService extends Service
 
         } else if (type == Sensor.TYPE_GYROSCOPE) {
 
+            // SENSOR GYROSCOPE: tampilkan laju rotasi perangkat pada sumbu X/Y/Z; bukan sumber skor Eco-Driving.
             gyroscopeText = String.format(
                     Locale.US,
                     "X: %.2f rad/s\nY: %.2f rad/s\nZ: %.2f rad/s",
@@ -764,6 +771,7 @@ public class DrivingMonitorService extends Service
 
         } else if (type == Sensor.TYPE_MAGNETIC_FIELD) {
 
+            // SENSOR MAGNETOMETER: tampilkan medan magnet pada sumbu X/Y/Z; tidak digunakan sebagai posisi GPS.
             magnetometerText = String.format(
                     Locale.US,
                     "X: %.2f µT\nY: %.2f µT\nZ: %.2f µT",
@@ -774,10 +782,11 @@ public class DrivingMonitorService extends Service
 
         } else if (type == Sensor.TYPE_LIGHT) {
 
-        float lux = event.values[0];
+            // SENSOR LIGHT: baca intensitas lux, lalu teruskan ke pengelompokan kondisi cahaya.
+            float lux = event.values[0];
 
-        analyzeLightCondition(lux);
-    }
+            analyzeLightCondition(lux);
+        }
 
         if (System.currentTimeMillis() - lastBroadcastTime >= 200L) {
             lastBroadcastTime = System.currentTimeMillis();
@@ -789,6 +798,7 @@ public class DrivingMonitorService extends Service
     public void onAccuracyChanged(Sensor sensor, int accuracy) {
     }
 
+    // KIRIM DATA MONITORING: broadcast metrik GPS, hasil sensor, skor, dan saran ke layar Driving Monitor.
     private void sendMonitoringUpdate() {
 
         float averageSpeed = speedSampleCount > 0
@@ -875,6 +885,7 @@ public class DrivingMonitorService extends Service
         stopSelf();
     }
 
+    // SIMPAN SESI MONITORING: persist ringkasan perjalanan dan skor ke SQLite, lalu simpan ID sesi untuk laporan AI.
     private void saveMonitoringSession() {
 
         if (sessionSaved || monitoringStartTime == 0L) {

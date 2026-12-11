@@ -373,6 +373,7 @@ public class TripHistoryActivity extends Activity {
     // MEMUAT DATA RIWAYAT
     // =====================================
 
+    // RIWAYAT: baca estimasi BBM dan sesi Driving Monitor dari SQLite, lalu susun item untuk daftar layar.
     private void loadTripHistory() {
 
         historyList.clear();

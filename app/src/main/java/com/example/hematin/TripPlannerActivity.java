@@ -206,6 +206,7 @@ public class TripPlannerActivity extends Activity {
 
 
 
+    // TRIP PLANNER - CARI TUJUAN: kirim kata kunci ke Nominatim, lalu tampilkan pilihan lokasi.
     private void searchDestination(String keyword) {
 
         btnSearchDestination.setEnabled(false);
@@ -428,6 +429,7 @@ public class TripPlannerActivity extends Activity {
 
 
 
+    // TRIP PLANNER - RUTE: gunakan lokasi awal GPS dan tujuan terpilih untuk meminta rute.
     private void calculateRoute() {
 
         if (lastKnownLocation == null || destinationPosition == null) {
@@ -549,6 +551,7 @@ public class TripPlannerActivity extends Activity {
         }).start();
     }
 
+    // TRIP PLANNER - TAMPILKAN RUTE: gambar GeoJSON pada peta dan simpan jarak/durasi rute.
     private void displayRoute(
             String geoJson,
             double distance,
@@ -743,6 +746,7 @@ public class TripPlannerActivity extends Activity {
         }
     }
 
+    // ESTIMASI BBM RUTE: jarak rute dibagi efisiensi, lalu dikali harga per liter; hasil ditampilkan dan disimpan.
     private void calculateFuelEstimate() {
 
         String efficiencyText =
